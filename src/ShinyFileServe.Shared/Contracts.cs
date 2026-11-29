@@ -923,7 +923,14 @@ public record ShareInfo(
     /// <summary>Whether the directory is actually there. A share pointing at nothing is a common mistake.</summary>
     bool PathExists,
 
-    int GrantCount
+    int GrantCount,
+
+    /// <summary>
+    /// The folder can be opened in the file manager of the machine running the server, for whoever
+    /// asked. Only true for someone sitting at that machine. Anyone else would be opening a window
+    /// on a screen they cannot see.
+    /// </summary>
+    bool CanOpen = false
 );
 
 public record ShareDetail(ShareInfo Share, IReadOnlyList<GrantInfo> Grants);

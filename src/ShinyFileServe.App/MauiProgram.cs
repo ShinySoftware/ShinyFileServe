@@ -8,6 +8,7 @@ using ShinyFileServe.App.Services.Power;
 using ShinyFileServe.Core;
 using ShinyFileServe.Core.Services;
 using ShinyFileServe.Server;
+using ShinyFileServe.Server.Desktop;
 using ShinyFileServe.Server.Power;
 using ShinyFileServe.Server.Updates;
 
@@ -86,6 +87,9 @@ public static class MauiProgram
         // Added rather than tried, for the same reason: the server registered one that does nothing.
         builder.Services.AddSingleton<KeepAwakeService>();
         builder.Services.AddSingleton<IKeepAwake>(sp => sp.GetRequiredService<KeepAwakeService>());
+
+        // Added rather than tried, for the same reason: the server registered one that does nothing.
+        builder.Services.AddSingleton<IFolderOpener, FileManager>();
 
         builder.Services.AddTransient<ConsoleWindowPage>();
 

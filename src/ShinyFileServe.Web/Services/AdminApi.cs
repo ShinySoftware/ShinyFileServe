@@ -149,6 +149,13 @@ public class AdminApi(FileServeApi api)
             ?? throw new ApiException(HttpStatusCode.InternalServerError, "The share was saved but the server sent nothing back.");
     }
 
+    /// <summary>Shows the share's folder in the file manager of the machine running the server.</summary>
+    public async Task OpenShareFolder(string id, CancellationToken ct = default)
+    {
+        using var response = await this.Http.PostAsync($"api/admin/shares/{Uri.EscapeDataString(id)}/open", null, ct);
+        await Ensure(response);
+    }
+
     public async Task DeleteShare(string id, CancellationToken ct = default)
     {
         using var response = await this.Http.DeleteAsync($"api/admin/shares/{Uri.EscapeDataString(id)}", ct);

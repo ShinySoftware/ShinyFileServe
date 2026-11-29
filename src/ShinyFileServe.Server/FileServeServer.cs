@@ -11,6 +11,7 @@ using Shiny.AppDeviceBridge.WebView;
 using Shiny.Net.HttpServer;
 using Shiny.Net.HttpServer.Security;
 using Shiny.Net.HttpServer.Tus;
+using ShinyFileServe.Server.Desktop;
 using ShinyFileServe.Server.Endpoints;
 using ShinyFileServe.Server.PackageFeeds;
 using ShinyFileServe.Server.Power;
@@ -68,6 +69,7 @@ public static class ServerRegistration
         // updater that never finds anything, so the update endpoints still answer.
         services.TryAddSingleton<IAppUpdater, NoAppUpdater>();
         services.TryAddSingleton<IKeepAwake, NoKeepAwake>();
+        services.TryAddSingleton<IFolderOpener, NoFolderOpener>();
 
         // No code unless the host registered one first: the desktop app sets up on its own machine.
         services.TryAddSingleton(new SetupCode());

@@ -1,6 +1,7 @@
 using Shiny.Net.HttpServer;
 using ShinyFileServe.Core.Documents;
 using ShinyFileServe.Core.Services;
+using ShinyFileServe.Server.Desktop;
 using ShinyFileServe.Server.Security;
 using ShinyFileServe.Shared;
 
@@ -16,23 +17,25 @@ public class AdminSharesEndpoints(
     IFolderManager folders,
     IUserManager users,
     ICurrentUserResolver current,
-    IActivityLogger activity
+    IActivityLogger activity,
+    IFolderOpener opener
 )
 {
     [Get]
     [Produces(200, typeof(IReadOnlyList<ShareInfo>))]
-    public async Task<IActionResult> List(CancellationToken ct)
+    public async Task<IActionResult> List(HttpContext ctx, CancellationToken ct)
     {
         var all = await folders.GetFolders(ct);
         var grants = await folders.GetGrants(ct);
+        var canOpen = this.CanOpen(ctx);
 
-        return new OkObjectResult(all.Select(f => ToInfo(f, grants.Count(g => g.FolderId == f.Id))).ToList());
+        return new OkObjectResult(all.Select(f => ToInfo(f, grants.Count(g => g.FolderId == f.Id), canOpen)).ToList());
     }
 
     [Get("/{id}")]
     [Produces(200, typeof(ShareDetail))]
     [Produces(404)]
-    public async Task<IActionResult> Get(string id, CancellationToken ct)
+    public async Task<IActionResult> Get(string id, HttpContext ctx, CancellationToken ct)
     {
         var folder = await folders.GetFolder(id, ct);
         if (folder is null)
@@ -53,7 +56,7 @@ public class AdminSharesEndpoints(
                     QuotaWindow.None, null, null))
             .ToList();
 
-        return new OkObjectResult(new ShareDetail(ToInfo(folder, grants.Count), rows));
+        return new OkObjectResult(new ShareDetail(ToInfo(folder, grants.Count, this.CanOpen(ctx)), rows));
     }
 
     [Post]
@@ -143,7 +146,7 @@ public class AdminSharesEndpoints(
         }
 
         await this.Log(ctx, $"Saved the share '{folder.Name}'", ct);
-        return await this.Get(folder.Id, ct);
+        return await this.Get(folder.Id, ctx, ct);
     }
 
     [Delete("/{id}")]
@@ -160,15 +163,50 @@ public class AdminSharesEndpoints(
         return new NoContentResult();
     }
 
-    static ShareInfo ToInfo(ShareFolder folder, int grantCount) => new(
-        folder.Id,
-        folder.Name,
-        folder.PhysicalPath,
-        folder.Description,
-        folder.IsEnabled,
-        Directory.Exists(folder.PhysicalPath),
-        grantCount
-    );
+    /// <summary>
+    /// Opens the share's folder in the file manager of the machine running the server. Refused to
+    /// anyone not at that machine: from anywhere else it would put a window on a screen nobody
+    /// asking can see.
+    /// </summary>
+    [Post("/{id}/open")]
+    [Produces(204)]
+    [Produces(403)]
+    [Produces(404)]
+    [Produces(409)]
+    public async Task<IActionResult> Open(string id, HttpContext ctx, CancellationToken ct)
+    {
+        if (!this.CanOpen(ctx))
+            return new ForbidResult();
+
+        var folder = await folders.GetFolder(id, ct);
+        if (folder is null)
+            return new NotFoundResult();
+
+        if (!Directory.Exists(folder.PhysicalPath))
+            return new ConflictObjectResult("The folder is missing.");
+
+        if (!opener.Open(folder.PhysicalPath))
+            return new ConflictObjectResult("The file manager could not be opened.");
+
+        return new NoContentResult();
+    }
+
+    bool CanOpen(HttpContext ctx) => opener.IsSupported && LoopbackSignInMiddleware.IsLocal(ctx);
+
+    static ShareInfo ToInfo(ShareFolder folder, int grantCount, bool canOpen)
+    {
+        var exists = Directory.Exists(folder.PhysicalPath);
+        return new(
+            folder.Id,
+            folder.Name,
+            folder.PhysicalPath,
+            folder.Description,
+            folder.IsEnabled,
+            exists,
+            grantCount,
+            canOpen && exists
+        );
+    }
 
     async Task Log(HttpContext ctx, string detail, CancellationToken ct)
     {

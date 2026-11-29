@@ -36,6 +36,10 @@
                     </div>
 
                     <span class="row__actions">
+                        @if (share.CanOpen)
+                        {
+                            <button type="button" class="action" @onclick="() => this.OpenFolder(share)">Open folder</button>
+                        }
                         <button type="button" class="action" @onclick='() => this.Nav.NavigateTo($"shares/{share.Id}")'>Edit</button>
                         <button type="button" class="action action--danger" @onclick="() => this.Delete(share)">Stop sharing</button>
                     </span>
@@ -81,6 +85,18 @@
         try
         {
             this.shares = await this.Admin.GetShares();
+        }
+        catch (ApiException ex)
+        {
+            await this.Toasts.DangerAsync(ex.Message);
+        }
+    }
+
+    async Task OpenFolder(ShareInfo share)
+    {
+        try
+        {
+            await this.Admin.OpenShareFolder(share.Id);
         }
         catch (ApiException ex)
         {

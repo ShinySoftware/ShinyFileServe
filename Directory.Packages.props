@@ -4,7 +4,7 @@
         <CentralPackageTransitivePinningEnabled>false</CentralPackageTransitivePinningEnabled>
     </PropertyGroup>
     <ItemGroup>
-        <PackageVersion Include="Shiny.Core" Version="7.2.0"/>
+        <PackageVersion Include="Shiny.Core" Version="7.2.1"/>
         <PackageVersion Include="Shiny.Net.HttpServer" Version="3.2.0"/>
         <PackageVersion Include="Shiny.Net.HttpServer.NuGet" Version="3.2.0"/>
         <PackageVersion Include="Shiny.Net.HttpServer.Npm" Version="3.2.0"/>
@@ -15,11 +15,11 @@
         <PackageVersion Include="Shiny.DocumentDb" Version="15.0.0"/>
         <PackageVersion Include="Shiny.DocumentDb.Sqlite" Version="15.0.0"/>
         
-        <PackageVersion Include="Shiny.Blazor.Controls" Version="3.0.0"/>
-        <PackageVersion Include="Shiny.Maui.Controls" Version="3.0.0"/>
-        <PackageVersion Include="Shiny.Maui.Controls.Desktop" Version="3.0.0"/>
-        <PackageVersion Include="Shiny.Notifications" Version="7.2.0"/>
-        <PackageVersion Include="Shiny.Notifications.Linux" Version="7.2.0"/>
+        <PackageVersion Include="Shiny.Blazor.Controls" Version="3.0.1"/>
+        <PackageVersion Include="Shiny.Maui.Controls" Version="3.0.1"/>
+        <PackageVersion Include="Shiny.Maui.Controls.Desktop" Version="3.0.1"/>
+        <PackageVersion Include="Shiny.Notifications" Version="7.2.1"/>
+        <PackageVersion Include="Shiny.Notifications.Linux" Version="7.2.1"/>
         
         <PackageVersion Include="nClam" Version="9.0.0"/>
         <PackageVersion Include="Markdig" Version="1.6.0"/>

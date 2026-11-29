@@ -427,10 +427,47 @@ else
                 }
             </div>
         </section>
+
+        <section class="admin__block">
+            <h3>Open source</h3>
+            <span class="admin__hint">
+                FileServe is built on these open source projects. Thank you to everyone who works on them.
+            </span>
+            <ul class="oss">
+                @foreach (var lib in OpenSource)
+                {
+                    <li class="oss__item">
+                        <a class="oss__name" href="@lib.Url" target="_blank" rel="noopener noreferrer">@lib.Name</a>
+                        <span class="oss__license">@lib.License</span>
+                        <span class="oss__what">@lib.Purpose</span>
+                    </li>
+                }
+            </ul>
+        </section>
     </div>
 }
 
 @code {
+    record OpenSourceLibrary(string Name, string License, string Purpose, string Url);
+
+    static readonly OpenSourceLibrary[] OpenSource =
+    [
+        new(".NET, ASP.NET Core & Blazor", "MIT", "Runtime and the browser app", "https://github.com/dotnet/dotnet"),
+        new(".NET MAUI", "MIT", "Desktop app", "https://github.com/dotnet/maui"),
+        new(".NET MAUI Labs (macOS & Linux)", "MIT", "macOS and Linux app heads", "https://github.com/dotnet/maui-labs"),
+        new("Microsoft.Data.Sqlite", "MIT", "Database access", "https://github.com/dotnet/efcore"),
+        new("SQLitePCLRaw", "Apache-2.0", "SQLite bindings", "https://github.com/ericsink/SQLitePCL.raw"),
+        new("SQLite", "Public domain", "Database engine", "https://sqlite.org"),
+        new("Shiny", "MIT", "Hosting, notifications and platform services", "https://github.com/shinyorg/shiny"),
+        new("Shiny HttpServer", "MIT", "Web server, tus uploads, NuGet and npm feeds", "https://github.com/shinyorg/httpserver"),
+        new("Shiny AppDeviceBridge", "MIT", "App window and tunnels", "https://github.com/shinyorg/appdevicebridge"),
+        new("Shiny DocumentDb", "MIT", "Document storage", "https://github.com/shinyorg/DocumentDb"),
+        new("Shiny Controls", "MIT", "UI controls", "https://github.com/shinyorg/controls"),
+        new("Markdig", "BSD-2-Clause", "Markdown rendering", "https://github.com/xoofx/markdig"),
+        new("nClam", "Apache-2.0", "ClamAV virus scanning", "https://github.com/tekmaven/nClam"),
+        new("IBM Plex", "OFL-1.1", "Typeface", "https://github.com/IBM/plex")
+    ];
+
     ServerStatus? status;
     AppUpdateInfo? update;
     int port = 8080;
