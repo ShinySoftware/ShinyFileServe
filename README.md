@@ -15,9 +15,8 @@ The desktop app has **no screens of its own** — it is a window onto its own se
 an operator does happens in the portal. Building the same forms twice would have meant two of
 everything to keep in step and one of them quietly falling behind.
 
-> **ShinyFileServe is not open source.** The code is published so you can read it, learn from it and
-> build it for yourself, but you may not copy, repackage, rebrand or redistribute it. See
-> [License](#license). The Shiny libraries it's built on *are* open source (MIT).
+> **ShinyFileServe is open source** under the [MIT license](LICENSE), and so are the Shiny libraries
+> it's built on.
 
 ## Download
 
@@ -906,23 +905,11 @@ database.
 
 ## License
 
-**Copyright © 2026 ShinySoft Technologies. All rights reserved.**
+ShinyFileServe is released under the [MIT license](LICENSE). Copyright © 2026 Allan Ritchie.
 
-ShinyFileServe is **source-available, not open source**. The full terms are in [LICENSE.md](LICENSE.md). In short:
+"ShinyFileServe", "FileServe", "ShinySoft Technologies" and the ShinySoft and FileServe logos are trademarks of ShinySoft Technologies; the MIT license covers the code, not the names or logos.
 
-| You may | You may not |
-|---|---|
-| Read and study the source code | Copy the app, or substantial parts of it, into another product |
-| Build and run it on your own computers for your own personal, non-commercial use | Repackage, rebrand, rename or re-sign it and distribute it |
-| Download and use the official builds from [Releases](https://github.com/ShinySoftware/ShinyFileServe/releases) | Publish it, or anything derived from it, to an app store, package manager or any other channel |
-| Fork on GitHub only to send a pull request back to this repository | Sell it, bundle it, or offer it as a hosted or paid service |
-| Report issues and suggest features | Remove or change the ShinySoft Technologies name, logo, copyright or license notices |
-
-"ShinyFileServe", "FileServe", "ShinySoft Technologies" and the ShinySoft and FileServe logos are trademarks of ShinySoft Technologies and are not licensed for your use.
-
-The **Shiny .NET libraries** ShinyFileServe depends on are separate projects under the [MIT license](https://github.com/shinyorg/shiny/blob/v5/LICENSE.md), and you're free to use them in your own apps. Other third-party components keep their own licenses. This license covers only the ShinyFileServe application.
-
-For commercial licensing, white-labelling or a custom build, contact [allan@shinysoft.biz](mailto:allan@shinysoft.biz).
+The **Shiny .NET libraries** ShinyFileServe depends on are separate projects, also under the [MIT license](https://github.com/shinyorg/shiny/blob/v5/LICENSE.md). Other third-party components keep their own licenses.
 
 <p align="center">
   <sub>Made with ✨ by <a href="https://shinysoft.biz">ShinySoft Technologies</a> · Ontario, Canada</sub>
